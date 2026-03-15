@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register UI</title>
+<style>
+/* ===== Reset ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+/* ===== Body + Animated Background ===== */
+body {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #0f2027);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ===== Container ===== */
+.container {
+  width:380px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  border:1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.container:hover {
+  transform: translateY(-10px);
+  box-shadow:0 25px 50px rgba(0,0,0,0.6);
+}
+
+/* ===== Toggle Buttons ===== */
+.toggle {
+  display:flex;
+}
+
+.toggle button {
+  flex:1;
+  padding:15px;
+  border:none;
+  background:none;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.toggle button.active {
+  border-bottom:3px solid #00f2fe;
+}
+
+/* ===== Forms Wrapper ===== */
+.forms {
+  width:200%;
+  display:flex;
+  transition:0.6s ease;
+}
+
+/* ===== Form Styles ===== */
+form {
+  width:50%;
+  padding:40px;
+  color:#fff;
+}
+
+form h2 {
+  text-align:center;
+  margin-bottom:25px;
+  font-size:28px;
+}
+
+/* ===== Input ===== */
+.input-box {
+  position:relative;
+  margin-bottom:20px;
+}
+
+.input-box input {
+  width:100%;
+  padding:12px 15px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.4);
+  border-radius:10px;
+  outline:none;
+  color:#fff;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.input-box input:focus {
+  border-color:#00f2fe;
+  box-shadow:0 0 10px #00f2fe;
+}
+
+.input-box label {
+  position:absolute;
+  top:50%;
+  left:15px;
+  color:#ddd;
+  font-size:14px;
+  transform:translateY(-50%);
+  pointer-events:none;
+  transition:0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+  top:-8px;
+  left:10px;
+  font-size:12px;
+  background:#2c5364;
+  padding:0 6px;
+  color:#00f2fe;
+}
+
+/* ===== Options (Login only) ===== */
+.options {
+  display:flex;
+  justify-content:space-between;
+  color:#ccc;
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.options a {
+  color:#00f2fe;
+  text-decoration:none;
+}
+
+.options label {
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+}
+
+.options input[type="checkbox"] {
+  margin-right:5px;
+  accent-color:#00f2fe;
+}
+
+/* ===== Buttons ===== */
+button.submit-btn {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#00f2fe,#4facfe);
+  font-weight:600;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+button.submit-btn:hover {
+  box-shadow:0 0 20px #00f2fe;
+  transform:translateY(-2px);
+}
+
+/* ===== Register text ===== */
+.register-text {
+  text-align:center;
+  margin-top:20px;
+  color:#ccc;
+}
+
+.register-text a {
+  color:#00f2fe;
+  text-decoration:none;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:420px) {
+  .container { width:90%; padding:30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Toggle Buttons -->
+  <div class="toggle">
+    <button id="loginBtn" class="active">Login</button>
+    <button id="registerBtn">Register</button>
+  </div>
+
+  <!-- Forms Wrapper -->
+  <div class="forms" id="forms">
+
+    <!-- Login Form -->
+    <form>
+      <h2>Login</h2>
+
+      <div class="input-box">
+        <input type="text" required>
+        <label>Username</label>
+      </div>
+
+      <div class="input-box">
+        <input type="password" required>
+        <label>Password</label>
+      </div>
+
+      <div class="options">
+        <label><input type="checkbox"> Remember me</label>
+        <a href="#">Forgot?</a>
+      </div>
+
+      <button type="submit" class="submit-btn">Login</button>
+
+      <div class="register-text">
+        Don’t have an account? <a href="#">Register</a>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form>
+      <h2>Register</h2>
+
+      <div class="input-box">
+        <input type="text" required>
+        <label>Username</label>
+      </div>
+
+      <div class="input-box">
+        <input type="email" required>
+        <label>Email</label>
+      </div>
+
+      <div class="input-box">
+        <input type="password" required>
+        <label>Password</label>
+      </div>
+
+      <button type="submit" class="submit-btn">Register</button>
+
+      <div class="register-text">
+        Already have an account? <a href="#">Login</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<script>
+const forms = document.getElementById("forms");
+const loginBtn = document.getElementById("loginBtn");
+const registerBtn = document.getElementById("registerBtn");
+
+registerBtn.onclick = () => {
+  forms.style.transform = "translateX(-50%)";
+  registerBtn.classList.add("active");
+  loginBtn.classList.remove("active");
+};
+
+loginBtn.onclick = () => {
+  forms.style.transform = "translateX(0)";
+  loginBtn.classList.add("active");
+  registerBtn.classList.remove("active");
+};
+</script>
+
+</body>
+</html>
